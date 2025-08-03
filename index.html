@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcours Interactif - B2_M1.Elaborer la proposition de valeur d’un projet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Deep Teal (Deep Slate, Teal Accent, Light Text) -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+        }
+        .pathway-item, .main-application-tab, .workshop-tab, .scenario-select-btn {
+            transition: all 0.3s ease;
+        }
+        .pathway-item.active {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(20 184 166 / 0.1), 0 4px 6px -4px rgb(20 184 166 / 0.1);
+        }
+        .details-section, .main-application-content, .workshop-content {
+            display: none;
+            transition: all 0.5s ease-in-out;
+        }
+        .details-section.show, .main-application-content.active, .workshop-content.active {
+            display: block;
+        }
+        .quiz-option.correct, .workshop-option.correct {
+            background-color: #2dd4bf; /* teal-400 */
+            color: #0f172a;
+            border-color: #14b8a6;
+        }
+        .quiz-option.incorrect, .workshop-option.incorrect {
+            background-color: #ef4444; /* red-500 */
+            color: white;
+            border-color: #dc2626;
+        }
+        .quiz-option:disabled, .workshop-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .scenario-select-btn.active {
+            background-color: #14b8a6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-gray-300">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <header class="text-center mb-12">
+            <p class="font-bold text-teal-400">Bloc 2 : Concevoir un projet de transformation et/ou d’innovation</p>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-100 mt-2">B2_M1 : Elaborer la proposition de valeur d’un projet</h1>
+            <p class="mt-4 max-w-3xl mx-auto text-gray-400">
+                Ce module vous apprend à définir et à formuler une promesse claire et convaincante qui explique pourquoi un client devrait choisir votre produit plutôt que celui d'un concurrent.
+            </p>
+        </header>
+
+        <!-- Learning Section -->
+        <main>
+            <h2 class="text-2xl font-bold text-center text-teal-400 mb-8">Phase 1 : Acquisition des Connaissances</h2>
+            <div id="pathway-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Pathway cards injected by JS -->
+            </div>
+            <div id="details-container" class="mt-10">
+                <!-- Details sections injected by JS -->
+            </div>
+        </main>
+
+        <!-- Application Section -->
+        <section id="application-section" class="mt-20">
+            <h2 class="text-2xl font-bold text-center text-teal-400 mb-8">Phase 2 : Mise en Application</h2>
+            <div class="bg-slate-800/50 rounded-lg shadow-inner">
+                <!-- Main Tabs -->
+                <div class="border-b border-slate-700 flex flex-wrap">
+                    <button class="main-application-tab active p-4 font-bold text-gray-300 border-b-2 border-teal-500" data-tab="application-tab-1">🛠️ Ateliers Pratiques</button>
+                    <button class="main-application-tab p-4 font-bold text-gray-400 hover:text-gray-200 border-b-2 border-transparent" data-tab="application-tab-2">🤔 Mise en Situation</button>
+                    <button class="main-application-tab p-4 font-bold text-gray-400 hover:text-gray-200 border-b-2 border-transparent" data-tab="application-tab-3">🎓 Test Final</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="p-4 sm:p-8">
+                    <!-- Tab 1: Workshops -->
+                    <div id="application-tab-1" class="main-application-content active">
+                        <div class="border-b border-slate-700 flex">
+                            <button class="workshop-tab active p-4 font-bold text-gray-300 border-b-2 border-teal-500" data-tab="workshop-1">Exercice 1 : Le bon Persona</button>
+                            <button class="workshop-tab p-4 font-bold text-gray-400 hover:text-gray-200 border-b-2 border-transparent" data-tab="workshop-2">Exercice 2 : Rédiger une Proposition de Valeur</button>
+                        </div>
+                        <div class="p-4 sm:p-8">
+                            <div id="workshop-1" class="workshop-content active">
+                                <h3 class="text-xl font-semibold text-gray-100 mb-2">Atelier : Identifier la bonne cible</h3>
+                                <p class="text-gray-400 mb-6">Vous lancez "NomadPack", un sac à dos high-tech avec chargeur solaire intégré, compartiments modulables et tracker GPS. Quel persona est le plus pertinent pour ce produit ?</p>
+                                <div id="persona-options" class="space-y-3">
+                                    <button class="workshop-option w-full p-4 bg-slate-700 rounded-lg text-left hover:bg-slate-600 transition-colors" data-correct="false"><b>Sophie, 45 ans, mère de famille :</b> Cherche un sac pratique pour les sorties scolaires et les courses.</button>
+                                    <button class="workshop-option w-full p-4 bg-slate-700 rounded-lg text-left hover:bg-slate-600 transition-colors" data-correct="true"><b>Léo, 28 ans, développeur freelance :</b> Voyage souvent, travaille depuis des cafés et a besoin de garder ses appareils chargés et en sécurité.</button>
+                                    <button class="workshop-option w-full p-4 bg-slate-700 rounded-lg text-left hover:bg-slate-600 transition-colors" data-correct="false"><b>Robert, 68 ans, retraité :</b> A besoin d'un sac léger pour ses promenades quotidiennes au parc.</button>
+                                </div>
+                                <div id="persona-feedback" class="mt-6 p-4 rounded-lg hidden"></div>
+                            </div>
+                            <div id="workshop-2" class="workshop-content">
+                                <h3 class="text-xl font-semibold text-gray-100 mb-2">Atelier : Formuler une promesse claire</h3>
+                                <p class="text-gray-400 mb-6">Vous lancez "Freshly", un service de livraison de paniers-repas bio. Quelle est la meilleure proposition de valeur ?</p>
+                                <div id="pv-options" class="space-y-3">
+                                    <button class="workshop-option w-full p-4 bg-slate-700 rounded-lg text-left hover:bg-slate-600 transition-colors" data-correct="false">Nous vendons des légumes et des fruits dans des boîtes.</button>
+                                    <button class="workshop-option w-full p-4 bg-slate-700 rounded-lg text-left hover:bg-slate-600 transition-colors" data-correct="true">Mangez sainement sans faire les courses. Recevez chaque semaine des ingrédients bio et des recettes faciles pour des repas prêts en 20 minutes.</button>
+                                    <button class="workshop-option w-full p-4 bg-slate-700 rounded-lg text-left hover:bg-slate-600 transition-colors" data-correct="false">Notre service utilise une logistique optimisée et des algorithmes de recommandation pour vous proposer les meilleurs produits.</button>
+                                </div>
+                                <div id="pv-feedback" class="mt-6 p-4 rounded-lg hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Scenario -->
+                    <div id="application-tab-2" class="main-application-content">
+                         <div class="flex justify-center gap-4 mb-6 border-b border-slate-700 pb-4">
+                            <button class="scenario-select-btn active bg-slate-700 p-2 px-4 rounded-lg" data-scenario="ecowheels">Scénario 1 : EcoWheels</button>
+                            <button class="scenario-select-btn bg-slate-700 p-2 px-4 rounded-lg" data-scenario="cloudflow">Scénario 2 : CloudFlow</button>
+                            <button class="scenario-select-btn bg-slate-700 p-2 px-4 rounded-lg" data-scenario="artisanhub">Scénario 3 : ArtisanHub</button>
+                        </div>
+                        <div id="scenario-container">
+                            <!-- Scenario will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Quiz -->
+                    <div id="application-tab-3" class="main-application-content">
+                        <div id="quiz-intro" class="text-center">
+                            <h3 class="text-xl font-semibold text-gray-100 mb-2">Test Final : Validez vos compétences</h3>
+                            <p class="mt-2 text-gray-400">Voyons si vous savez comment élaborer une proposition de valeur percutante.</p>
+                            <button id="start-quiz-btn" class="mt-6 bg-teal-500 text-slate-900 font-bold py-2 px-6 rounded-lg hover:bg-teal-400 transition-colors">Commencer le Test</button>
+                        </div>
+                        <div id="quiz-container" class="hidden">
+                            <div id="question-container" class="mb-6"><p id="question-text" class="text-xl font-semibold text-gray-100"></p></div>
+                            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                            <div id="feedback-container" class="mt-6 p-4 rounded-lg hidden">
+                                <p id="feedback-text" class="font-semibold"></p>
+                                <p id="feedback-explanation" class="mt-2 text-sm"></p>
+                            </div>
+                            <div class="mt-6 text-right"><button id="next-question-btn" class="bg-gray-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-500 transition-colors hidden">Question Suivante →</button></div>
+                        </div>
+                         <div id="quiz-end" class="text-center hidden">
+                            <h2 class="text-2xl font-bold text-green-400">🎉 Félicitations ! Vous maîtrisez la proposition de valeur !</h2>
+                            <p class="mt-2 text-gray-300">Vous êtes prêt(e) à créer des offres irrésistibles pour vos clients.</p>
+                            <button id="restart-quiz-btn" class="mt-6 bg-teal-500 text-slate-900 font-bold py-2 px-6 rounded-lg hover:bg-teal-400 transition-colors">Recommencer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 text-sm text-gray-500">
+            <p>Outil d'aide à la visualisation du parcours de certification.</p>
+        </footer>
+    </div>
+    
+    <!-- Back to Top Button -->
+    <button id="back-to-top-btn" class="hidden fixed bottom-8 right-8 bg-teal-500 text-slate-900 p-3 rounded-full shadow-lg hover:bg-teal-400 transition-opacity duration-300 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- DATA ---
+            const pathwayData = [
+                { id: 1, code: "B2_M1_001", title: "Les fondamentaux d'une proposition de valeur", icon: "💎", description: "La proposition de valeur est la promesse que vous faites à vos clients. Elle doit être claire, simple et répondre à un besoin précis. Pour la construire, il est essentiel de comprendre sa cible en profondeur, notamment grâce à l'outil du persona, un personnage fictif représentant un groupe d'utilisateurs.", example: { title: "Exemple Concret 💡", details: "Spotify ne dit pas 'Nous streamons de la musique', mais 'De la musique pour tous'. Cette proposition de valeur s'adresse directement au besoin de l'utilisateur (accès illimité) plutôt qu'à la caractéristique technique du produit." }, resources: [ { title: "Article : Comment créer des personas marketing ?", url: "https://blog.hubspot.fr/marketing/creer-buyer-personas" } ] },
+                { id: 2, code: "B2_M1_002", title: "Les objectifs d'une proposition de valeur", icon: "🎯", description: "Une proposition de valeur sert des objectifs stratégiques et commerciaux. Stratégiquement, elle est le cœur du Business Model et guide toutes les décisions de l'entreprise. Commercialement, elle permet de communiquer efficacement, d'attirer de nouveaux clients et de structurer l'argumentaire de vente.", example: { title: "Exemple Concret 💡", details: "La proposition de valeur d'IKEA ('proposer une vaste gamme de produits esthétiques et fonctionnels à des prix accessibles') dicte toute sa stratégie : conception en kit, grands magasins en périphérie, etc." }, resources: [ { title: "Guide : Le Business Model Canvas expliqué", url: "https://www.economie.gouv.fr/entreprises/business-model-canvas" } ] },
+                { id: 3, code: "B2_M1_003", title: "Construire et communiquer sa proposition de valeur", icon: "🛠️", description: "Pour formaliser une proposition de valeur, on utilise des outils comme le 'Value Proposition Canvas', qui met en adéquation les besoins du client et les solutions de l'entreprise. Une fois construite, il faut la tester (par ex. avec des A/B tests) et la communiquer de manière percutante sur les bons supports.", example: { title: "Exemple Concret 💡", details: "Une startup utilise le Value Proposition Canvas pour s'assurer que les fonctionnalités de son application (les 'solutions') soulagent bien les 'problèmes' et créent les 'bénéfices' attendus par son persona. Elle teste ensuite deux accroches sur une publicité Facebook pour voir laquelle génère le plus de clics." }, resources: [ { title: "Outil : Le Value Proposition Canvas par Strategyzer", url: "https://www.strategyzer.com/canvas/value-proposition-canvas" } ] }
+            ];
+            const quizData = [
+                { question: "Quel est l'objectif principal d'un persona ?", options: ["Décrire un client réel qui existe", "Représenter un segment de clientèle de manière fictive pour mieux le comprendre", "Lister les caractéristiques techniques d'un produit", "Définir le budget marketing"], correct: 1, explanation: "Correct ! Le persona est un archétype fictif qui aide les équipes à se concentrer sur les besoins et les motivations d'un groupe d'utilisateurs." },
+                { question: "La proposition de valeur est un élément central de quel outil stratégique ?", options: ["L'organigramme de l'entreprise", "Le plan de communication", "Le Business Model Canvas", "Le bilan comptable"], correct: 2, explanation: "Exactement. La proposition de valeur est le bloc central du Business Model Canvas, qui relie ce que l'entreprise offre à qui elle l'offre." },
+                { question: "Une bonne proposition de valeur doit avant tout se concentrer sur...", options: ["Les caractéristiques techniques du produit (le 'Comment')", "Les bénéfices pour le client (le 'Pourquoi')", "Le prix du produit", "L'histoire de l'entreprise"], correct: 1, explanation: "C'est la clé. Les clients achètent les bénéfices et la solution à leur problème, pas seulement une liste de fonctionnalités." },
+                { question: "L'outil 'Value Proposition Canvas' sert à...", options: ["Créer des publicités", "Mettre en adéquation les besoins du client et les solutions de l'entreprise", "Calculer le retour sur investissement", "Dessiner des logos"], correct: 1, explanation: "Parfait. Cet outil permet de s'assurer que ce que vous construisez correspond bien à ce que vos clients attendent." },
+                { question: "Un A/B test est une méthode efficace pour...", options: ["Mener des entretiens qualitatifs", "Animer un brainstorming", "Tester et comparer différentes versions d'un message ou d'un design", "Définir la stratégie globale de l'entreprise"], correct: 2, explanation: "C'est exactement ça. L'A/B test permet de valider avec des données quantitatives quelle version d'une proposition de valeur, par exemple, est la plus performante." }
+            ];
+            const scenarioData = {
+                'ecowheels': {
+                    title: "Scénario 1 : EcoWheels (Startup B2C)",
+                    description: "Vous lancez 'EcoWheels', une nouvelle marque de trottinettes électriques. Vous devez définir votre proposition de valeur principale pour votre campagne de lancement.",
+                    problems: [
+                        "<b>Option A :</b> Mettre l'accent sur le bénéfice écologique : 'Roulez vert, réduisez votre empreinte carbone.'",
+                        "<b>Option B :</b> Mettre l'accent sur le gain de temps et la praticité : 'Évitez les bouchons, gagnez 30 minutes sur votre trajet quotidien.'"
+                    ],
+                    justifications: [
+                        { text: "L'écologie est une tendance forte, c'est un bon argument.", strength: 'weak' },
+                        { text: "Le gain de temps est un bénéfice direct, tangible et quotidien pour l'utilisateur. C'est un argument plus puissant car il résout un problème immédiat.", strength: 'strong' },
+                        { text: "Les gens achètent des trottinettes pour aller plus vite, pas pour sauver la planète.", strength: 'strong' },
+                        { text: "Notre produit est écologique, il faut le dire.", strength: 'weak' }
+                    ],
+                    feedback: "Les deux arguments sont valables, mais la résolution d'un problème quotidien et douloureux (les bouchons, la perte de temps) est souvent une proposition de valeur plus percutante que la promesse d'un bénéfice plus abstrait (l'écologie). Une bonne proposition de valeur s'attaque à un 'pain point' majeur."
+                },
+                'cloudflow': {
+                    title: "Scénario 2 : CloudFlow (SaaS B2B)",
+                    description: "Vous éditez 'CloudFlow', un logiciel de gestion pour PME. Vous voulez attirer plus de clients. Sur quel axe principal baser votre proposition de valeur ?",
+                    problems: [
+                        "<b>Option A :</b> Le prix : 'La solution de gestion la moins chère du marché.'",
+                        "<b>Option B :</b> Une fonctionnalité unique : 'Le seul logiciel qui automatise votre facturation et votre relance client grâce à l'IA.'"
+                    ],
+                    justifications: [
+                        { text: "Le prix est le critère le plus important pour les PME.", strength: 'weak' },
+                        { text: "Se différencier par une fonctionnalité unique qui apporte une forte valeur ajoutée (gain de temps, moins d'impayés) est plus durable que de se battre sur les prix.", strength: 'strong' },
+                        { text: "Être le moins cher attire des clients peu fidèles et dégrade la valeur perçue.", strength: 'strong' },
+                        { text: "Il faut être le moins cher pour avoir le plus de clients possible.", strength: 'weak' }
+                    ],
+                    feedback: "Se battre sur le prix (Option A) est une stratégie risquée et souvent peu durable ('price war'). Une proposition de valeur basée sur un bénéfice unique et différenciant (Option B) est beaucoup plus forte. Elle justifie un prix plus élevé et crée une véritable raison de vous choisir VOUS, et pas un autre."
+                },
+                'artisanhub': {
+                    title: "Scénario 3 : ArtisanHub (Marketplace)",
+                    description: "Vous créez 'ArtisanHub', une place de marché pour les artisans. Vous avez besoin d'une proposition de valeur claire pour convaincre les artisans de s'inscrire.",
+                    problems: [
+                        "<b>Option A :</b> 'Vendez vos créations à des milliers de clients passionnés dans toute la France.'",
+                        "<b>Option B :</b> 'Nous vous fournissons des outils simples pour créer votre boutique, gérer vos stocks et suivre vos ventes.'"
+                    ],
+                    justifications: [
+                        { text: "Les artisans ont surtout besoin d'outils de gestion.", strength: 'weak' },
+                        { text: "La promesse principale pour un vendeur sur une marketplace est l'accès à un nouveau canal de vente et à plus de clients. C'est le bénéfice le plus important.", strength: 'strong' },
+                        { text: "Les outils sont un 'plus', mais la vraie valeur est la visibilité et les ventes potentielles.", strength: 'strong' },
+                        { text: "Il faut d'abord parler des fonctionnalités de la plateforme.", strength: 'weak' }
+                    ],
+                    feedback: "Pour une marketplace, la proposition de valeur fondamentale pour les vendeurs est l'accès à la demande (les clients), comme le formule l'Option A. Les outils (Option B) sont des bénéfices secondaires importants, mais ils ne sont la raison principale pour laquelle un artisan rejoindra la plateforme. Il faut toujours mettre en avant le bénéfice principal."
+                }
+            };
+
+            // --- INITIALIZATION ---
+            function init() {
+                setupPathway();
+                setupApplicationTabs();
+                setupWorkshops();
+                setupScenarios();
+                setupQuiz();
+                setupBackToTopButton();
+            }
+
+            // --- PATHWAY LOGIC ---
+            function setupPathway() {
+                const pathwayContainer = document.getElementById('pathway-container');
+                const detailsContainer = document.getElementById('details-container');
+                pathwayContainer.innerHTML = '';
+                detailsContainer.innerHTML = '';
+                pathwayData.forEach(item => {
+                    const pathwayItem = document.createElement('div');
+                    pathwayItem.className = 'pathway-item cursor-pointer bg-slate-800 p-6 rounded-lg shadow-md hover:shadow-xl border-b-4 border-slate-700 hover:border-teal-500';
+                    pathwayItem.dataset.id = item.id;
+                    pathwayItem.innerHTML = `<div class="flex items-start"><div class="text-3xl mr-4">${item.icon}</div><div><p class="text-xs font-mono text-teal-400">${item.code}</p><h3 class="font-bold text-lg text-gray-100 -mt-1">${item.title}</h3></div></div>`;
+                    pathwayContainer.appendChild(pathwayItem);
+                    const detailsSection = document.createElement('div');
+                    detailsSection.id = `details-${item.id}`;
+                    detailsSection.className = 'details-section bg-slate-800/50 p-8 rounded-lg shadow-lg border-teal-500';
+                    let resourcesHTML = '';
+                    if (item.resources && item.resources.length > 0) {
+                        resourcesHTML += `<div class="mt-6 pt-4 border-t border-slate-700"><h4 class="font-bold text-teal-300 mb-2">Pour aller plus loin 📚</h4><ul class="space-y-2">`;
+                        item.resources.forEach(resource => {
+                            resourcesHTML += `<li><a href="${resource.url}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors underline">${resource.title}</a></li>`;
+                        });
+                        resourcesHTML += `</ul></div>`;
+                    }
+                    detailsSection.innerHTML = `<div class="flex items-start"><div class="text-5xl mr-6">${item.icon}</div><div><p class="text-sm font-mono text-teal-400">${item.code}</p><h3 class="font-bold text-2xl text-gray-100 -mt-1">${item.title}</h3><p class="mt-2 text-gray-400">${item.description}</p></div></div><blockquote class="mt-6 p-4 bg-gray-700/50 border-l-4 border-teal-400 rounded-r-lg"><p class="font-bold text-teal-300">${item.example.title}</p><p class="mt-1 text-gray-300 italic">${item.example.details}</p></blockquote>${resourcesHTML}`;
+                    detailsContainer.appendChild(detailsSection);
+                });
+                document.querySelectorAll('.pathway-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const targetId = this.dataset.id;
+                        const targetDetails = document.getElementById(`details-${targetId}`);
+                        const wasActive = this.classList.contains('active');
+                        document.querySelectorAll('.pathway-item').forEach(i => i.classList.remove('active', 'border-teal-500'));
+                        document.querySelectorAll('.details-section').forEach(s => s.classList.remove('show'));
+                        if (!wasActive) {
+                            this.classList.add('active', 'border-teal-500');
+                            targetDetails.classList.add('show');
+                            targetDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                });
+            }
+
+            // --- TABS LOGIC ---
+            function setupApplicationTabs() {
+                const mainTabs = document.querySelectorAll('.main-application-tab');
+                const mainContents = document.querySelectorAll('.main-application-content');
+                mainTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        mainTabs.forEach(t => {
+                            t.classList.remove('active', 'border-teal-500', 'text-gray-300');
+                            t.classList.add('border-transparent', 'text-gray-400');
+                        });
+                        tab.classList.add('active', 'border-teal-500', 'text-gray-300');
+                        tab.classList.remove('border-transparent', 'text-gray-400');
+                        mainContents.forEach(content => content.classList.remove('active'));
+                        document.getElementById(tab.dataset.tab).classList.add('active');
+                    });
+                });
+            }
+            
+            function setupWorkshops() {
+                const workshopTabs = document.querySelectorAll('.workshop-tab');
+                const workshopContents = document.querySelectorAll('.workshop-content');
+                workshopTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        workshopTabs.forEach(t => {
+                            t.classList.remove('active', 'border-teal-500', 'text-gray-300');
+                            t.classList.add('border-transparent', 'text-gray-400');
+                        });
+                        tab.classList.add('active', 'border-teal-500', 'text-gray-300');
+                        tab.classList.remove('border-transparent', 'text-gray-400');
+                        workshopContents.forEach(content => content.classList.remove('active'));
+                        document.getElementById(tab.dataset.tab).classList.add('active');
+                    });
+                });
+
+                // Persona Choice Logic
+                const personaOptions = document.querySelectorAll('#persona-options .workshop-option');
+                const personaFeedback = document.getElementById('persona-feedback');
+                personaOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        const isCorrect = option.dataset.correct === 'true';
+                        if (isCorrect) {
+                            personaFeedback.className = 'mt-6 p-4 rounded-lg bg-green-900/50 text-green-300';
+                            personaFeedback.innerHTML = "<p class='font-bold'>✅ C'est exact !</p><p>Léo est le cœur de cible. Ses besoins (mobilité, connectivité, sécurité) correspondent parfaitement aux bénéfices offerts par le produit.</p>";
+                        } else {
+                            personaFeedback.className = 'mt-6 p-4 rounded-lg bg-red-900/50 text-red-300';
+                            personaFeedback.innerHTML = "<p class='font-bold'>❌ Pas tout à fait.</p><p>Sophie et Robert pourraient utiliser le sac, mais les fonctionnalités high-tech ne répondent pas à leurs problèmes principaux. Un bon persona incarne le client pour qui le produit est une solution évidente.</p>";
+                        }
+                        personaFeedback.classList.remove('hidden');
+                        personaOptions.forEach(btn => btn.disabled = true);
+                    });
+                });
+
+                // PV Choice Logic
+                const pvOptions = document.querySelectorAll('#pv-options .workshop-option');
+                const pvFeedback = document.getElementById('pv-feedback');
+                pvOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        pvOptions.forEach(btn => btn.disabled = true);
+                        const isCorrect = option.dataset.correct === 'true';
+                        option.classList.add(isCorrect ? 'correct' : 'incorrect');
+                        if (isCorrect) {
+                            pvFeedback.className = 'mt-6 p-4 rounded-lg bg-green-900/50 text-green-300';
+                            pvFeedback.innerHTML = "<p class='font-bold'>✅ Excellente proposition !</p><p>Elle est centrée sur les bénéfices clients (manger sainement, gagner du temps), elle est concrète (bio, 20 minutes) et elle résout un problème clair (la corvée des courses).</p>";
+                        } else {
+                            pvFeedback.className = 'mt-6 p-4 rounded-lg bg-red-900/50 text-red-300';
+                            pvFeedback.innerHTML = "<p class='font-bold'>❌ Manque d'impact.</p><p>La première proposition est trop factuelle (elle décrit le 'Quoi', pas le 'Pourquoi'). La troisième est trop technique et ne parle pas aux clients. Une bonne proposition de valeur est toujours formulée du point de vue du client.</p>";
+                        }
+                        pvFeedback.classList.remove('hidden');
+                    });
+                });
+            }
+
+             // --- SCENARIO LOGIC ---
+            function setupScenarios() {
+                const scenarioContainer = document.getElementById('scenario-container');
+                const scenarioSelectBtns = document.querySelectorAll('.scenario-select-btn');
+
+                function loadScenario(scenarioKey) {
+                    const data = scenarioData[scenarioKey];
+                    let problemsHTML = data.problems.map(p => `<li>${p}</li>`).join('');
+                    let justificationsHTML = data.justifications.map((j, index) => `<option value="${index}">${j.text}</option>`).join('');
+
+                    scenarioContainer.innerHTML = `
+                        <h3 class="text-xl font-semibold text-gray-100 mb-2">${data.title}</h3>
+                        <p class="text-gray-400 mb-4">${data.description}</p>
+                        <ul class="list-disc list-inside text-gray-400 mb-6 space-y-2">${problemsHTML}</ul>
+                        <div class="mb-4">
+                            <label class="block text-lg font-medium text-gray-200 mb-2">Quelle option choisissez-vous ?</label>
+                            <div class="flex gap-6">
+                                <label class="flex items-center"><input type="radio" name="scenario-choice-${scenarioKey}" value="A" class="h-4 w-4 text-teal-600 bg-gray-700 border-gray-600 focus:ring-teal-500"> <span class="ml-2">Option A</span></label>
+                                <label class="flex items-center"><input type="radio" name="scenario-choice-${scenarioKey}" value="B" class="h-4 w-4 text-teal-600 bg-gray-700 border-gray-600 focus:ring-teal-500"> <span class="ml-2">Option B</span></label>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="scenario-justification-${scenarioKey}" class="block text-lg font-medium text-gray-200 mb-2">Justifiez votre décision :</label>
+                            <select id="scenario-justification-${scenarioKey}" class="w-full bg-slate-700 border-slate-600 rounded-md shadow-sm text-gray-200 p-2">
+                                <option value="">-- Choisissez une justification --</option>
+                                ${justificationsHTML}
+                            </select>
+                        </div>
+                        <div class="text-right mt-6"><button id="submit-scenario-btn-${scenarioKey}" class="bg-teal-500 text-slate-900 font-bold py-2 px-6 rounded-lg hover:bg-teal-400 transition-colors">Valider ma décision</button></div>
+                        <div id="scenario-feedback-${scenarioKey}" class="mt-6 p-4 rounded-r-lg hidden"></div>
+                    `;
+
+                    document.getElementById(`submit-scenario-btn-${scenarioKey}`).addEventListener('click', () => {
+                        const justificationSelect = document.getElementById(`scenario-justification-${scenarioKey}`);
+                        const selectedIndex = justificationSelect.value;
+                        const feedbackEl = document.getElementById(`scenario-feedback-${scenarioKey}`);
+                        
+                        if (selectedIndex === "") {
+                            feedbackEl.className = 'mt-6 p-4 rounded-r-lg bg-yellow-900/50 border-l-4 border-yellow-400';
+                            feedbackEl.innerHTML = '<p class="font-bold text-yellow-300">Veuillez choisir une justification.</p>';
+                            feedbackEl.classList.remove('hidden');
+                            return;
+                        }
+
+                        const selectedJustification = data.justifications[selectedIndex];
+                        
+                        if (selectedJustification.strength === 'strong') {
+                            feedbackEl.className = 'mt-6 p-4 rounded-r-lg bg-green-900/50 border-l-4 border-green-400';
+                            feedbackEl.innerHTML = `<p class="font-bold text-green-300">Argument Solide !</p><p class="mt-2 text-gray-400">${data.feedback}</p>`;
+                        } else {
+                            feedbackEl.className = 'mt-6 p-4 rounded-r-lg bg-red-900/50 border-l-4 border-red-400';
+                            feedbackEl.innerHTML = `<p class="font-bold text-red-300">Argument Faible.</p><p class="mt-2 text-gray-400">Cette justification est basée sur une opinion ou manque de données. Un bon argument est toujours chiffré et aligné sur la stratégie.</p><hr class="my-2 border-slate-600"><p class="font-bold text-teal-300 mt-2">Pistes de réflexion</p><p class="mt-2 text-gray-400">${data.feedback}</p>`;
+                        }
+                        feedbackEl.classList.remove('hidden');
+                    });
+                }
+
+                scenarioSelectBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        scenarioSelectBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        loadScenario(btn.dataset.scenario);
+                    });
+                });
+                loadScenario('ecowheels');
+            }
+
+
+            // --- QUIZ LOGIC ---
+            function setupQuiz() {
+                const startBtn = document.getElementById('start-quiz-btn');
+                const quizIntro = document.getElementById('quiz-intro');
+                const quizContainer = document.getElementById('quiz-container');
+                const quizEnd = document.getElementById('quiz-end');
+                const restartBtn = document.getElementById('restart-quiz-btn');
+                const nextBtn = document.getElementById('next-question-btn');
+                let currentQuestionIndex = 0;
+                let answered = false;
+
+                function startQuiz() {
+                    currentQuestionIndex = 0;
+                    quizIntro.classList.add('hidden');
+                    quizEnd.classList.add('hidden');
+                    quizContainer.classList.remove('hidden');
+                    nextBtn.classList.add('hidden');
+                    document.getElementById('feedback-container').classList.add('hidden');
+                    displayQuestion();
+                }
+
+                function displayQuestion() {
+                    answered = false;
+                    const question = quizData[currentQuestionIndex];
+                    document.getElementById('question-text').textContent = `Question ${currentQuestionIndex + 1}/${quizData.length}: ${question.question}`;
+                    const optionsContainer = document.getElementById('options-container');
+                    optionsContainer.innerHTML = '';
+                    document.getElementById('feedback-container').classList.add('hidden');
+                    nextBtn.classList.add('hidden');
+                    question.options.forEach((option, index) => {
+                        const button = document.createElement('button');
+                        button.textContent = option;
+                        button.dataset.index = index;
+                        button.className = "quiz-option w-full p-4 bg-slate-700 rounded-lg text-left hover:bg-slate-600 transition-colors";
+                        button.addEventListener('click', handleOptionClick);
+                        optionsContainer.appendChild(button);
+                    });
+                }
+
+                function handleOptionClick(e) {
+                    if (answered) return;
+                    answered = true;
+                    const selectedIndex = parseInt(e.target.dataset.index);
+                    const question = quizData[currentQuestionIndex];
+                    const allOptions = document.querySelectorAll('.quiz-option');
+                    const feedbackContainer = document.getElementById('feedback-container');
+                    const feedbackText = document.getElementById('feedback-text');
+                    const feedbackExplanation = document.getElementById('feedback-explanation');
+                    allOptions.forEach(btn => btn.disabled = true);
+                    if (selectedIndex === question.correct) {
+                        e.target.classList.add('correct');
+                        feedbackContainer.className = 'mt-6 p-4 rounded-lg bg-green-900/50';
+                        feedbackText.textContent = "✅ Bonne réponse !";
+                        feedbackExplanation.textContent = question.explanation;
+                        nextBtn.classList.remove('hidden');
+                    } else {
+                        e.target.classList.add('incorrect');
+                        feedbackContainer.className = 'mt-6 p-4 rounded-lg bg-red-900/50 shake';
+                        feedbackText.textContent = "❌ Incorrect.";
+                        feedbackExplanation.textContent = question.explanation;
+                        nextBtn.classList.remove('hidden');
+                    }
+                    feedbackContainer.classList.remove('hidden');
+                }
+
+                function nextQuestion() {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < quizData.length) {
+                        displayQuestion();
+                    } else {
+                        quizContainer.classList.add('hidden');
+                        quizEnd.classList.remove('hidden');
+                    }
+                }
+                
+                startBtn.addEventListener('click', startQuiz);
+                nextBtn.addEventListener('click', nextQuestion);
+                restartBtn.addEventListener('click', startQuiz);
+            }
+
+            // --- BACK TO TOP BUTTON LOGIC ---
+            function setupBackToTopButton() {
+                const backToTopBtn = document.getElementById('back-to-top-btn');
+
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.remove('hidden');
+                    } else {
+                        backToTopBtn.classList.add('hidden');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // --- RUN ---
+            init();
+        });
+    </script>
+</body>
+</html>
